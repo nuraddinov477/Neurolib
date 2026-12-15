@@ -83,7 +83,8 @@ def health_check(request):
 @api_view(['POST'])
 def admin_login(request):
     password = request.data.get('password')
-    if password == settings.ADMIN_PASSWORD:
+    import hmac
+    if settings.ADMIN_PASSWORD and isinstance(password, str) and hmac.compare_digest(password, settings.ADMIN_PASSWORD):
         return Response({'token': _issue_token()})
     return Response({'error': 'Invalid password'}, status=401)
 

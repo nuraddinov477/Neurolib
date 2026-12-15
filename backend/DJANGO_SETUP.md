@@ -46,7 +46,7 @@ python manage.py createsuperuser
 Sizdan so'raladi:
 - Username: `admin`
 - Email: `admin@example.com`
-- Password: `admin123` (yoki boshqa)
+- Password: `<ADMIN_PASSWORD env qiymati>` (yoki boshqa)
 
 ### 5. Static fayllarni to'plash
 
@@ -177,7 +177,7 @@ Admin endpoint'larga murojaat qilganda:
 
 ```javascript
 headers: {
-  'x-admin-token': 'admin123',  // settings.ADMIN_PASSWORD
+  'x-admin-token': '<ADMIN_PASSWORD env qiymati>',  // settings.ADMIN_PASSWORD
 }
 ```
 

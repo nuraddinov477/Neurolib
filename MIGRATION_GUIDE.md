@@ -52,7 +52,7 @@ python manage.py migrate
 # Superuser yaratish
 python manage.py createsuperuser
 # Username: admin
-# Password: admin123
+# Password: <ADMIN_PASSWORD env qiymati>
 
 # Serverni ishga tushirish
 python manage.py runserver 5000

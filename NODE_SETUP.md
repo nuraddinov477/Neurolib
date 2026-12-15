@@ -81,13 +81,13 @@ Admin endpoint'lariga kirish uchun header'da token yuborish kerak:
 
 ```javascript
 headers: {
-  'X-Admin-Token': 'admin123'
+  'X-Admin-Token': '<ADMIN_PASSWORD env qiymati>'
 }
 ```
 
 Yoki query parameter sifatida:
 ```
-/api/books?admin_token=admin123
+/api/books?admin_token=<ADMIN_PASSWORD env qiymati>
 ```
 
 ## 💾 Ma'lumotlar Bazasi
@@ -119,7 +119,7 @@ Birinchi ishga tushirishda quyidagi ma'lumotlar avtomatik qo'shiladi:
 **Admin foydalanuvchi:**
 - Username: `admin`
 - Email: `admin@example.com`
-- Password: `admin123`
+- Password: `<ADMIN_PASSWORD env qiymati>`
 
 **Kategoriyalar:**
 - Fiction

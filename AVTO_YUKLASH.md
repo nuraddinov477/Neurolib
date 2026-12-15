@@ -12,7 +12,7 @@ Admin endi **kategoriya bo'yicha avtomatik kitoblar yuklashi** mumkin!
 ### 1️⃣ Admin Panelga Kiring
 ```
 http://localhost:3000/admin
-Parol: admin123
+Parol: <ADMIN_PASSWORD env qiymati>
 ```
 
 ### 2️⃣ "🤖 Avto Yuklash" Tabini Bosing

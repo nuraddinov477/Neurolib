@@ -66,7 +66,7 @@ npm start
 ### 3. Admin panelga kirish:
 1. Saytga kiring: `http://localhost:3000`
 2. Admin panelga o'ting: `http://localhost:3000/admin`
-3. Parol kiriting: `admin123`
+3. Parol kiriting: `<ADMIN_PASSWORD env qiymati>`
 4. **📊 Analytics** tabini bosing
 
 ## 📋 Yangi API Endpoints:

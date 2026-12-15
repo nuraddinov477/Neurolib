@@ -61,7 +61,7 @@ Endi saytda **o'zbek kitoblari** - bepul, xatosiz, onlayn o'qish!
 #### 1. Admin Panelga Kiring:
 ```
 http://localhost:3000/admin
-Parol: admin123
+Parol: <ADMIN_PASSWORD env qiymati>
 ```
 
 #### 2. "🤖 Avto Yuklash" Tabini Bosing

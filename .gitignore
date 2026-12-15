@@ -58,3 +58,6 @@ out
 
 # JSON file storage (contains user data — never commit)
 /data/
+
+# SQLite bazalari (foydalanuvchi ma'lumotlari) — commit qilinmasin
+*.sqlite3

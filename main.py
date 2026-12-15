@@ -2,6 +2,8 @@ from flask import Flask, request, jsonify, make_response, send_from_directory
 from flask_cors import CORS
 import sqlite3
 import os
+import secrets
+import hmac
 import base64
 import json
 from datetime import datetime
@@ -13,7 +15,9 @@ CORS(app)
 app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024
 
 DB_NAME = "books.db"
-ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'admin123')
+# Standart parol YO'Q: env o'rnatilmasa admin login o'chiq.
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '')
+ADMIN_TOKENS = set()
 
 def get_db():
     conn = sqlite3.connect(DB_NAME)
@@ -123,7 +127,7 @@ def init_db():
     # Admin user qo'shish (agar yo'q bo'lsa)
     cursor.execute(
         'INSERT OR IGNORE INTO users (username, email, password, full_name, is_admin) VALUES (?, ?, ?, ?, ?)',
-        ('admin', 'admin@example.com', 'admin123', 'Administrator', 1)
+        ('admin', 'admin@example.com', secrets.token_hex(16), 'Administrator', 1)
     )
     
     conn.commit()
@@ -134,7 +138,7 @@ def init_db():
 def requires_admin(f):
     def decorator(*args, **kwargs):
         token = request.headers.get('x-admin-token') or request.args.get('admin_token')
-        if not token or token != ADMIN_PASSWORD:
+        if not token or token not in ADMIN_TOKENS:
             return jsonify({'error': 'Unauthorized'}), 401
         return f(*args, **kwargs)
     decorator.__name__ = f.__name__
@@ -416,8 +420,10 @@ def create_order():
 @app.route('/api/admin/login', methods=['POST'])
 def admin_login():
     password = request.json.get('password')
-    if password == ADMIN_PASSWORD:
-        return jsonify({'token': ADMIN_PASSWORD})
+    if ADMIN_PASSWORD and isinstance(password, str) and hmac.compare_digest(password, ADMIN_PASSWORD):
+        token = secrets.token_hex(32)
+        ADMIN_TOKENS.add(token)
+        return jsonify({'token': token})
     return jsonify({'error': 'Invalid password'}), 401
 
 # Analytics Routes

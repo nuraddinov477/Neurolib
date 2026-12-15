@@ -8,7 +8,8 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-change-me-in-production')
+# Env o'rnatilmasa har ishga tushganda tasodifiy kalit (ochiq standart kalit yo'q).
+SECRET_KEY = os.environ.get('SECRET_KEY') or __import__('secrets').token_urlsafe(50)
 
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
@@ -150,5 +151,5 @@ CORS_ALLOW_HEADERS = [
 ]
 
 # App settings
-ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'admin123')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '')  # standart parol yo'q
 GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
