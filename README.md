@@ -1,163 +1,60 @@
-# 📚 Мир Книг - Интернет магазин книг
+<h1 align="center">Neurolib</h1>
 
-Полнофункциональное веб-приложение для продажи книг с полной администраторской панелью, построенное на React.
+<p align="center">
+  An online bookstore with a built-in PDF reader, an AI book assistant and a full admin panel.<br>
+  <sub>web · React · Node.js / Express · Gemini API</sub>
+</p>
 
-## 🚀 Функциональность
-
-### Для покупателей:
-- 📖 Просмотр каталога книг с различными категориями
-- 🔍 Поиск книг по названию или автору
-- 🛒 Корзина покупок с управлением количеством
-- 💳 Оформление заказов
-- 📱 Адаптивный дизайн
-
-### Для администраторов:
-- 📚 **Управление книгами**: добавление, редактирование, удаление
-- 🏷️ **Управление категориями**: создание новых и удаление старых
-- 👥 **Управление пользователями**: добавление и удаление пользователей
-- 📦 **Управление заказами**: отслеживание и изменение статуса заказов
-
-## 📋 Требования
-
-- Node.js (версия 14 или выше)
-- npm или yarn
-- Python (версия 3.7 или выше)
-- pip (менеджер пакетов Python)
-
-## 🛠️ Установка
-
-### Фронтенд (React)
-
-1. Откройте папку проекта в VS Code
-2. Откройте терминал и выполните команды:
-
-```bash
-# Установка зависимостей
-npm install
-
-# Запуск разработчицкого сервера
-npm start
-```
-
-Приложение откроется на `http://localhost:3000`
-
-### Бэкенд (Flask с SQLite)
-
-В отдельном терминале:
-
-```bash
-# Установка зависимостей Python
-pip install -r requirements.txt
-
-# Запуск Flask сервера
-python main.py
-```
-
-Flask сервер будет работать на `http://localhost:5000`
-
-**Важно!** Убедитесь, что оба сервера (React на :3000 и Flask на :5000) запущены одновременно для полной функциональности базы данных.
-
-## 📂 Структура проекта
-
-```
-мир книг/
-├── public/
-│   └── index.html              # HTML шаблон
-├── src/
-│   ├── components/             # Компоненты
-│   │   ├── Navigation.js        # Навигация
-│   │   ├── AdminBooks.js        # Управление книгами
-│   │   ├── AdminCategories.js   # Управление категориями
-│   │   ├── AdminUsers.js        # Управление пользователями
-│   │   └── AdminOrders.js       # Управление заказами
-│   ├── pages/                  # Страницы
-│   │   ├── Home.js              # Главная страница
-│   │   ├── Books.js             # Каталог книг
-│   │   ├── Cart.js              # Корзина
-│   │   └── AdminPanel.js        # Админ панель
-│   ├── context/                # React Context
-│   │   └── DataContext.js       # Контекст для глобального состояния
-│   ├── styles/                 # CSS стили
-│   ├── App.js                  # Главный компонент
-│   └── index.js                # Входная точка
-├── package.json                # Зависимости проекта
-└── README.md                   # Этот файл
-```
-
-## 🎨 Технологии
-
-### Фронтенд:
-- **React** - UI библиотека
-- **React Router** - Маршрутизация
-- **Context API** - Управление состоянием
-- **CSS3 с анимациями** - Стилизация и красивые переходы
-
-### Бэкенд:
-- **Flask** - Python веб-фреймворк
-- **Flask-SQLAlchemy** - ORM для работы с БД
-- **Flask-CORS** - Поддержка CORS
-- **SQLite** - Легкая встроенная база данных
-
-## 🔐 Доступ к админ панели
-
-Панель администратора доступна по адресу `/admin`
-
-**Функции:**
-- 📚 **Книги**: Добавляйте новые книги, редактируйте существующие, удаляйте устаревшие
-- 🏷️ **Категории**: Создавайте и удаляйте категории книг
-- 👥 **Пользователи**: Управляйте списком пользователей
-- 📦 **Заказы**: Отслеживайте заказы и обновляйте их статус
-
-## 📝 Использование
-
-### Добавление новой книги (Админ):
-1. Перейдите в `⚙️ Админ` → `📚 Книги`
-2. Нажмите `➕ Добавить книгу`
-3. Заполните форму с деталями книги
-4. Выберите эмодзи для обложки
-5. Нажмите `✔️ Добавить`
-
-### Поиск и фильтрация книг:
-1. На странице `📚 Книги` используйте поле поиска
-2. Выбирайте категорию из фильтров
-3. Все книги обновляются в реальном времени
-
-### Оформление заказа:
-1. Добавьте книги в корзину
-2. Перейдите в `🛒 Корзина`
-3. Отрегулируйте количество товаров
-4. Нажмите `Оформить заказ`
-5. Заказ появится в админ панели
-
-## 💾 Сохранение данных
-
-- **Книги и категории**: Сохраняются в SQLite базе данных (при запущенном Flask сервере)
-- **Корзина и заказы**: Сохраняются в `localStorage` браузера
-- **Резервное хранилище**: Если Flask сервер недоступен, приложение использует `localStorage` как резервный вариант
-
-## 🌐 Поддерживаемые языки
-
-- Русский
-
-## 📱 Адаптивность
-
-Приложение полностью адаптировано для:
-- 💻 Настольных компьютеров
-- 📱 Планшетов
-- 📲 Мобильных телефонов
-
-## 🤝 Вклад
-
-Этот проект создан как образец веб-приложения на React.
-
-## 📄 Лицензия
-
-MIT License
-
-## 📧 Контакты
-
-Если у вас есть вопросы, создайте issue в репозитории.
+<p align="center"><a href="https://nerurolib.vercel.app"><b>Live demo</b></a> · <a href="#part-2-for-engineers">For engineers</a></p>
 
 ---
 
-**Спасибо за использование "Мира Книг"! 📚**
+# Part 1: the product
+
+## A small bookshop needs more than a product list
+
+A reader wants to find a book, look inside before buying and get a recommendation. The shop owner
+wants to add books, see orders and know what people read, without a developer for every change.
+
+Neurolib covers both sides in one web app.
+
+## For readers
+
+- Browse the catalogue by category and search by title or author.
+- Read PDF books in the browser (`react-pdf`).
+- Keep favourites, fill a cart and place an order.
+- Ask the AI assistant (Google Gemini) about books.
+
+## For the administrator
+
+A dashboard with analytics (page and book views), and management of books, categories, users, orders,
+the PDF library, audiobooks, subscriptions, moderation and site settings. Book descriptions can be
+drafted with AI.
+
+---
+
+# Part 2: for engineers
+
+## How it fits together
+
+- **Frontend** (`src/`): React (Create React App), React Router, pages in `src/pages/`, admin components in `src/components/Admin*.js`.
+- **API** (`server.js`, `routes/`): Express with `helmet`, CORS allow-list and `express-rate-limit`.
+  Routes: `/api/books`, `/api/categories`, `/api/users`, `/api/orders`, `/api/analytics`, `/api/admin`, `/api/ai`, `/api/settings`.
+- **Storage** (`db/database.js`): JSON files in `data/`, no database server needed.
+- **AI** (`routes/ai.js`): Gemini with a fallback list of models; the key stays on the server.
+- **Admin auth** (`middleware/auth.js`): password from `ADMIN_PASSWORD`, compared in constant time.
+- `backend/` (Django) and `main.py` (Flask) are earlier versions of the API, kept for reference.
+
+## Run it locally
+
+```bash
+git clone https://github.com/nuraddinov477/Neurolib.git
+cd Neurolib
+npm install
+# set ADMIN_PASSWORD and GEMINI_API_KEY in your shell or a .env file
+npm run all      # React on :3000, API on :3001
+```
+
+## Deploy
+
+`railway.json`: build with `npm run build`, start with `node server.js` (it serves the built React app and the API).
